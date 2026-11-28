@@ -5,9 +5,9 @@ export function useChangeTheme(colorPicker: Record<string, string | number>) {
 	useEffect(() => {
 		if (colorPicker.preset === 'custom') {
 			setColorVariables('dark', {
-				bgDark: `oklch(0.18 ${(colorPicker.chroma as number) / 1000} ${colorPicker.hue})`,
-				bgNormal: `oklch(0.22 ${(colorPicker.chroma as number) / 1000} ${colorPicker.hue})`,
-				bgLight: `oklch(0.26 ${(colorPicker.chroma as number) / 1000} ${colorPicker.hue})`,
+				bgDark: `oklch(0.18 ${(colorPicker.chroma as number) / 2500} ${colorPicker.hue})`,
+				bgNormal: `oklch(0.22 ${(colorPicker.chroma as number) / 2500} ${colorPicker.hue})`,
+				bgLight: `oklch(0.26 ${(colorPicker.chroma as number) / 2500} ${colorPicker.hue})`,
 				textMain: `oklch(0.95 ${(colorPicker.chroma as number) / 1000} ${colorPicker.hue})`,
 				textMuted: `oklch(0.7 ${(colorPicker.chroma as number) / 1000} ${colorPicker.hue})`,
 				border: `oklch(0.4 ${(colorPicker.chroma as number) / 500} ${colorPicker.hue})`,

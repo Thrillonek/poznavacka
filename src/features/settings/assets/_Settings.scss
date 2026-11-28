@@ -12,7 +12,7 @@
 	--button-size: 2rem;
 
 	display: flex;
-	border-radius: 2rem;
+	border-radius: 1rem;
 	overflow: hidden;
 	position: relative;
 	width: 80%;
@@ -27,13 +27,12 @@
 	justify-content: space-between;
 
 	min-width: 250px;
-	padding: 2rem 1rem;
+	padding: 1.5rem 1rem;
 	background: var(--bg-base);
-	border-right: 1px solid var(--border);
 }
 
 .settings-content {
-	padding: 1rem 0.5rem 1rem 0;
+	padding: 0.5rem 0.5rem 1rem 0;
 	flex-grow: 1;
 	background: var(--bg-dark);
 	height: 100%;
