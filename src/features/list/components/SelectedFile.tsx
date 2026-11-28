@@ -1,4 +1,3 @@
-import imageRefreshIcon from '@iconify-icons/mdi';
 import { Icon } from '@iconify/react';
 import { useCallback, useMemo } from 'react';
 import SwitchInput from 'src/components/form/SwitchInput';
@@ -6,7 +5,6 @@ import ImageFit from 'src/components/ui/ImageFit';
 import { useCompletedFilesStore, useSettingsStore } from 'src/data';
 import { useAddEventListener } from 'src/hooks';
 import { getFiles, getKeyByValue, nameFromPath } from 'src/utils';
-import { shuffleArray } from 'src/utils/general/shuffleArray';
 import '../assets/_SelectedFileComponents.scss';
 import '../assets/_SelectedFileLayout.scss';
 import { useHiddenNameStore, useListFilesStore, useSelectedFileStore } from '../data/stores';
@@ -108,7 +106,7 @@ function SelectedFile() {
 				</div>
 			</div>
 			<div className='flex flex-col gap-y-2'>
-				<SwitchInput title='Naučeno' description='Obrázky označené jako naučené se nebudou ukazovat ve kvízu' active={!!selectedFile && completedFiles.includes(selectedFile)} onToggle={toggleCompletedFile} activeColor='#059000' />
+				<SwitchInput title='Naučeno' description='Obrázky označené jako naučené se nebudou ukazovat ve kvízu' active={!!selectedFile && completedFiles.includes(selectedFile)} onToggle={toggleCompletedFile} activeColor='oklch(from lime 0.7 0.2 h)' />
 			</div>
 			<div className='flex flex-col gap-y-2'>
 				<SwitchInput title='Zapnout animace' description='Zapnout animaci při měnění obrázků' active={settings.list.showSelectedFileAnimations} onToggle={() => updateSettings('list', 'showSelectedFileAnimations', !settings.list.showSelectedFileAnimations)} />
