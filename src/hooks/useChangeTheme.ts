@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
-import { themes } from 'src/data/themes';
+import { accents, themes } from 'src/data/themes';
+import type { SettingsStore } from 'src/types/settings';
 
-export function useChangeTheme(colorPicker: Record<string, string | number>) {
+export function useChangeTheme(colorPicker: SettingsStore['settings']['colorPicker']) {
 	useEffect(() => {
+		document.documentElement.style.setProperty('--accent', colorPicker.accent ? accents[colorPicker.accent] : Object.values(accents)[0]);
 		if (colorPicker.preset === 'custom') {
 			setColorVariables('dark', {
 				bgDark: `oklch(0.18 ${(colorPicker.chroma as number) / 2500} ${colorPicker.hue})`,

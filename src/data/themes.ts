@@ -27,3 +27,15 @@ export const themes = {
 		title: 'Nedělej to',
 	},
 };
+
+export const accents = {
+	Modrá: 'oklch(0.65 0.17 270)',
+	Červená: 'oklch(0.62 0.18 25)',
+	Oranžová: 'oklch(0.72 0.16 55)',
+	Žlutá: 'oklch(0.82 0.17 95)',
+	Zelená: 'oklch(0.65 0.16 145)',
+	Tyrkysová: 'oklch(0.68 0.14 195)',
+	Fialová: 'oklch(0.55 0.17 310)',
+	Růžová: 'oklch(0.72 0.16 350)',
+	Purpur: 'oklch(0.55 0.17 0)',
+};

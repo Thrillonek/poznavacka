@@ -1,3 +1,5 @@
+import type { accents } from 'src/data/themes';
+
 type Basic = string | number | boolean;
 
 export type SettingsStore = {
@@ -22,6 +24,7 @@ export type SettingsStore = {
 			preset: string;
 			chroma: number;
 			hue: number;
+			accent?: keyof typeof accents;
 		};
 		general: {
 			removeDuplicates: boolean;
