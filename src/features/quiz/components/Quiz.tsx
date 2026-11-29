@@ -2,7 +2,7 @@ import { Icon } from '@iconify/react/dist/iconify.js';
 import { useSearchParams } from 'next/navigation';
 import { useMemo, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { useSettingsStore } from 'src/data';
-import QuizSettings from 'src/features/settings/components/pages/QuizSettings';
+import QuizSettings, { QuizRangeSlider } from 'src/features/settings/components/pages/QuizSettings';
 import { useAddEventListener } from 'src/hooks';
 import '../assets/_Quiz.scss';
 import { quizDragOffsetLimit } from '../data/constants';
@@ -69,16 +69,11 @@ function Quiz(props: any) {
 			<div style={{ opacity: visibleSide == 'change' ? 1 : 0, '--color': 'var(--danger)' } as CSSProperties} data-left className='quiz-indicator'></div>
 
 			<div className='z-20 absolute inset-0 flex items-end bg-black/50 p-4! transition-opacity' style={{ opacity: isSettingsVisible ? 1 : 0, pointerEvents: isSettingsVisible ? 'auto' : 'none' }} onClick={() => toggleSettingsVisible(false)}>
-				<div style={{ transform: !isSettingsVisible ? 'translateY(1rem)' : '' }} onClick={(e) => e.stopPropagation()} className='flex flex-col bg-dark rounded-xl w-full max-h-full overflow-hidden transition-transform'>
-					<div className='flex justify-between items-center border-b border-(--border) bg-base px-4 p-2'>
-						<h2 className='text-main'>Nastavení kvízu</h2>
-						<button className='effect:circular-hover' onClick={() => toggleSettingsVisible(false)}>
-							<Icon icon='mdi:close' className='text-muted text-lg' />
-						</button>
-					</div>
-					<div className='flex flex-col gap-4 p-4 overflow-auto'>
-						<QuizSettings />
-					</div>
+				<div style={{ transform: !isSettingsVisible ? 'translateY(1rem)' : '' }} onClick={(e) => e.stopPropagation()} className='relative flex flex-col bg-dark p-4! rounded-xl w-full max-h-full overflow-y-auto transition-transform'>
+					<button className='top-4 right-4 w-fit absolute! effect:circular-hover' onClick={() => toggleSettingsVisible(false)}>
+						<Icon icon='mdi:close' className='text-muted text-lg' />
+					</button>
+					<QuizRangeSlider />
 				</div>
 			</div>
 		</div>

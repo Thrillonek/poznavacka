@@ -35,7 +35,7 @@ function QuizControlPanel() {
 	const isEverythingCompleted = fileIndexList.main.filter((v) => v !== null).length + fileIndexList.recent.filter((v) => v !== null).length === 0;
 
 	return (
-		<div className='flex flex-col justify-between items-center gap-4 py-4!'>
+		<div className='flex flex-col justify-between items-center gap-4'>
 			<div className='quiz-control-panel'>
 				<button onClick={showPreviousFile} className={clsx('control-button', settings.quiz.random && quizRandomHistory.length === 0 && 'disabled')}>
 					<Icon icon='mdi:arrow-left' />
@@ -53,8 +53,8 @@ function QuizControlPanel() {
 					<Icon icon={isEverythingCompleted ? 'mdi:refresh' : 'mdi:checkbox-marked-circle-outline'} />
 				</button>
 			</div>
-			<Modal title='Resetovat naučené obrázky z výběru' text='Tato funkce resetuje naučené obrázky ve vybraném rozsahu.' confirmText='Potvrdit' onConfirm={refreshQuiz} />
 			<QuizIndicators />
+			<Modal title='Resetovat naučené obrázky z výběru' text='Tato funkce resetuje naučené obrázky ve vybraném rozsahu.' confirmText='Potvrdit' onConfirm={refreshQuiz} />
 		</div>
 	);
 }
