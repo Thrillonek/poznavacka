@@ -71,7 +71,7 @@ function SelectedFile() {
 
 	return (
 		<div data-visible={isSelectedFileSet} className='selected-file-container'>
-			<div className='flex flex-col gap-y-4 bg-base p-4 rounded-lg w-full h-[max(67%,20rem)]'>
+			<div className='flex flex-col gap-y-4 bg-base p-4 rounded-lg w-full min-h-80 shrink-0 basis-2/3'>
 				<div className='selected-file-menu'>
 					{isSelectedFileSet && <p>{!isHiddenFileNames ? parseInt(getKeyByValue(Object.fromEntries(listFiles), selectedFile) ?? '?') + 1 : '?'}</p>}
 					<button onClick={() => hideSelectedFile()}>
@@ -112,13 +112,13 @@ function SelectedFile() {
 				<SwitchInput title='Zapnout animace' description='Zapnout animaci při měnění obrázků' active={settings.list.showSelectedFileAnimations} onToggle={() => updateSettings('list', 'showSelectedFileAnimations', !settings.list.showSelectedFileAnimations)} />
 				<SwitchInput title='Skrýt názvy obrázků' active={isHiddenFileNames} onToggle={() => toggleHiddenFileNames()} />
 			</div>
-			<div className='flex gap-2'>
-				<button onClick={() => shuffleListFiles()} className='bg-base-hover text-main btn'>
-					<Icon icon='mdi:image-multiple'></Icon>
+			<div className='flex flex-wrap gap-2'>
+				<button onClick={() => shuffleListFiles()} className='bg-base-hover text-main text-start btn'>
+					<Icon className='shrink-0' icon='mdi:image-multiple'></Icon>
 					<span>Zamíchat obrázky</span>
 				</button>
-				<button onClick={() => syncListFiles(files)} className='bg-base-hover text-main btn'>
-					<Icon icon='mdi:image-sync'></Icon>
+				<button onClick={() => syncListFiles(files)} className='bg-base-hover text-main text-start btn'>
+					<Icon className='shrink-0' icon='mdi:image-sync'></Icon>
 					<span>Vrátit původní pořadí obrázků</span>
 				</button>
 			</div>
