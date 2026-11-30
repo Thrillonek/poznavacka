@@ -16,8 +16,6 @@ function FSButton() {
 
 	const openPathViewer = usePathViewerStore((store) => store.open);
 
-	const isSelecting = useSelectMultipleStore((store) => store.isSelecting);
-
 	return (
 		<div className='flex gap-x-4 max-w-full overflow-hidden shrink-0'>
 			<button onClick={() => closeMenu()} className='lg:hidden! sidebar-head-button square'>

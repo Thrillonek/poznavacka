@@ -23,7 +23,7 @@ export default function ClientApp() {
 			<Toast />
 			<Settings />
 			<Sidebar />
-			<div className='main-content'>
+			<div className='main-content' id='main-content'>
 				<MenuBar />
 				<Base />
 				<div className='lg:hidden z-30 bg-inherit p-2'>

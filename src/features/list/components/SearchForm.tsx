@@ -46,7 +46,7 @@ function SearchForm() {
 
 	return (
 		<>
-			<button onClick={() => setIsSearchInputFocused(true)} className='md:hidden search-form-open search-icon'>
+			<button onClick={() => setIsSearchInputFocused(true)} className='md:hidden! search-form-open search-icon'>
 				<Icon icon='mdi:magnify' />
 			</button>
 			<div data-visible={isSearchInputFocused} id='list-search-container' className='search-form-container'>

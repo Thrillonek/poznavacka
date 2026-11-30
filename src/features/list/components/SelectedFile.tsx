@@ -58,7 +58,7 @@ function SelectedFile() {
 			addFileToCompleted(selectedFile);
 		}
 		sessionStorage.setItem('quiz-queue-reset', 'true');
-	}, [completedFiles, selectedFile, removeFileFromCompleted, addFileToCompleted]);
+	}, [completedFiles, selectedFile]);
 
 	useAddEventListener('keydown', handleKeyDown);
 	useAddEventListener('custom:swipe', handleSwipe);

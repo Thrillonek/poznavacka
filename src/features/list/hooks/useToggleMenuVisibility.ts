@@ -7,9 +7,11 @@ export function useToggleMenuVisibility() {
 
 	const isSelectedFileSet = useSelectedFileStore((store) => store.isShown);
 
+	const mainContentWidth = document.getElementById('main-content')?.clientWidth;
+
 	useEffect(() => {
 		if (isSelectedFileSet) {
-			if (window.innerWidth < 800) toggleHideMenu(true);
+			if ((mainContentWidth ?? window.innerWidth) <= 800) toggleHideMenu(true);
 		} else {
 			toggleHideMenu(false);
 		}

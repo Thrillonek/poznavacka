@@ -8,15 +8,17 @@ import type { ListItemProps } from '../types/base';
 
 function ListItem({ file, idx }: ListItemProps) {
 	const poznavacka = usePoznavackaStore((store) => store.poznavacka);
+
 	const setSelectedFile = useSelectedFileStore((store) => store.setSelectedFile);
 	const isSelectedFileShown = useSelectedFileStore((store) => store.isShown);
-	const completedFiles = useCompletedFilesStore((store) => store.completedFiles);
 	const selectedFile = useSelectedFileStore((store) => store.selectedFile);
+
+	const completedFiles = useCompletedFilesStore((store) => store.completedFiles);
 
 	const isHiddenFileNames = useHiddenNameStore((store) => store.isHidden);
 
 	return (
-		<div onClick={() => setSelectedFile(file)} data-selected={isSelectedFileShown && selectedFile === file} className='list-item-container'>
+		<button onClick={() => setSelectedFile(file)} data-selected={isSelectedFileShown && selectedFile === file} className='list-item-container'>
 			<div className='relative flex justify-start items-center gap-4'>
 				<div className='list-item-number'>
 					<p data-length={(idx + 1).toString().length}>{!isHiddenFileNames ? idx + 1 : '?'}</p>
@@ -32,7 +34,7 @@ function ListItem({ file, idx }: ListItemProps) {
 				)}
 				<Image loading='lazy' height={48} width={48} quality={50} decoding='async' fetchPriority='low' key={getFolderName(poznavacka!) + idx} src={file.replaceAll(/\+/g, '%2B')} alt={`${getFolderName(poznavacka!)} - obrázek ${idx + 1}`} />
 			</div>
-		</div>
+		</button>
 	);
 }
 
